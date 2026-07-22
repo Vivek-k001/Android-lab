@@ -1,55 +1,67 @@
 package com.example.views;
 
 import android.os.Bundle;
-import android.widget.TextView;
+import android.widget.Toast;
+
 import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
 
-    TextView tv;
+    private void showLifecycle(String message) {
+        Toast.makeText(
+                getApplicationContext(),
+                message,
+                Toast.LENGTH_SHORT
+        ).show();
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        tv = findViewById(R.id.textView);
-        tv.setText("onCreate()");
+        showLifecycle("onCreate()");
     }
 
     @Override
     protected void onStart() {
         super.onStart();
-        tv.append("\nonStart()");
+
+        showLifecycle("onStart()");
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        tv.append("\nonResume()");
+
+        showLifecycle("onResume()");
     }
 
     @Override
     protected void onPause() {
         super.onPause();
-        tv.append("\nonPause()");
+
+        showLifecycle("onPause()");
     }
 
     @Override
     protected void onStop() {
         super.onStop();
-        tv.append("\nonStop()");
+
+        showLifecycle("onStop()");
     }
 
     @Override
     protected void onRestart() {
         super.onRestart();
-        tv.append("\nonRestart()");
+
+        showLifecycle("onRestart()");
     }
 
     @Override
     protected void onDestroy() {
+        showLifecycle("onDestroy()");
+
         super.onDestroy();
-        tv.append("\nonDestroy()");
     }
 }
