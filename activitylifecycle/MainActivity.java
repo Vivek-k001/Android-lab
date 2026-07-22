@@ -2,66 +2,50 @@ package com.example.views;
 
 import android.os.Bundle;
 import android.widget.Toast;
-
 import androidx.appcompat.app.AppCompatActivity;
 
-public class MainActivity extends AppCompatActivity {
 
-    private void showLifecycle(String message) {
-        Toast.makeText(
-                getApplicationContext(),
-                message,
-                Toast.LENGTH_SHORT
-        ).show();
-    }
+public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-
-        showLifecycle("onCreate()");
+        Toast.makeText(this, "onCreate()", Toast.LENGTH_SHORT).show();
     }
-
     @Override
-    protected void onStart() {
+    protected void onStart(){
         super.onStart();
-
-        showLifecycle("onStart()");
+        Toast.makeText(this, "onStart()", Toast.LENGTH_SHORT).show();
     }
 
     @Override
-    protected void onResume() {
+    protected void onResume(){
         super.onResume();
-
-        showLifecycle("onResume()");
+        Toast.makeText(this, "onResume()", Toast.LENGTH_SHORT).show();
     }
 
     @Override
-    protected void onPause() {
+    protected void onPause(){
         super.onPause();
-
-        showLifecycle("onPause()");
+        Toast.makeText(this, "onPause()", Toast.LENGTH_SHORT).show();
     }
 
     @Override
-    protected void onStop() {
+    protected void onStop(){
         super.onStop();
-
-        showLifecycle("onStop()");
+        Toast.makeText(this, "onStop()", Toast.LENGTH_SHORT).show();
     }
 
     @Override
-    protected void onRestart() {
+    protected void onRestart(){
         super.onRestart();
-
-        showLifecycle("onRestart()");
+        Toast.makeText(this, "onRestart()", Toast.LENGTH_SHORT).show();
     }
 
     @Override
-    protected void onDestroy() {
-        showLifecycle("onDestroy()");
-
+    protected void onDestroy(){
         super.onDestroy();
+        Toast.makeText(this, "onDestroy()", Toast.LENGTH_SHORT).show();
     }
 }
